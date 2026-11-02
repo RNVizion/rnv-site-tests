@@ -21,7 +21,7 @@ import pytest
 from selenium.webdriver.support.ui import WebDriverWait
 
 import site_facts
-from engine.brand import TYPE
+from rnv_brand.brand import TYPE
 from pages import Page
 
 pytestmark = pytest.mark.browser
