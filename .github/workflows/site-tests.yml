@@ -1,5 +1,16 @@
 name: site tests
 
+# A manual run's inputs are not in the runs list, so the run's name carries them.
+# The RNV Dashboard counts a manual run only when its name is exactly the clean
+# form, "site tests | manual | https://rnvizion.dev": any sabotage switch or any
+# other site appends to it, and such a run is listed there and never counted as
+# the site's state. Other events are named for the event.
+run-name: >-
+  ${{ github.event_name != 'workflow_dispatch' && format('site tests | {0}', github.event_name)
+  || format('site tests | manual | {0}{1}{2}', inputs.site_url,
+            inputs.expect_title != '' && ' | sabotage: title' || '',
+            inputs.block_fonts && ' | sabotage: fonts' || '') }}
+
 on:
   push:
     branches: [main]

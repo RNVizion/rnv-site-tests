@@ -22,6 +22,7 @@ Browser tests for [rnvizion.dev](https://rnvizion.dev), written in Python with S
 - **A positive control:** a page that must not exist has to come back 404. If it doesn't, the link checker is blind and a green run means nothing.
 - **Harness tests:** the link filter is held to cases worked by hand, with no browser and no network.
 - **Sabotage runs:** Actions → *site tests* → *Run workflow*, and put a title the site doesn't have in **expect_title**. The run must go red, and the failed test's screenshot and HTML are attached to the run.
+- **Every manual run is named for its inputs:** `site tests | manual | https://rnvizion.dev` for a clean one, with ` | sabotage: title` or ` | sabotage: fonts` appended, or another site in place of the URL. The RNV Dashboard counts a manual run as the site's state only under the clean name; a sabotage run is listed and never counted.
 - **A font sabotage run:** *Run workflow* with **block_fonts** ticked. Chrome refuses the site's own `/assets/webfonts/` folder, and the mark check must fail at step 2. `test_sabotage_target_is_live` proves every mark page still requests that folder, so the sabotage can't quietly start blocking nothing.
 - **Evidence on failure:** every failed browser test saves a screenshot and the page source to `artifacts/`, which the workflow uploads.
 
